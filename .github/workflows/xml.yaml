@@ -1,0 +1,32 @@
+name: XML Linter
+
+on:
+  push:
+    branches: ["main", "master"]
+    paths: ["**/*.xml"]
+  pull_request:
+    branches: ["main", "master"]
+    paths: ["**/*.xml"]
+  workflow_call:  
+  workflow_dispatch:
+  
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash -euxo pipefail {0}
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@4
+      - name: Install yamllint
+        run: pip install yamllint
+      - name: Lint XML files
+        run: xmllint .
