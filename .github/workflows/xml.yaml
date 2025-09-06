@@ -27,6 +27,8 @@ jobs:
     steps:
       - uses: actions/checkout@4
       - name: Install yamllint
-        run: pip install yamllint
+        run: |
+          sudo apt update
+          sudo apt install -y libxml2-utils
       - name: Lint XML files
-        run: xmllint .
+        run: find . -maxdepth 1 -name "*.xml" -type f -exec xmllint --noout {} \; 
